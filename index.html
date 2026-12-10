@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mariano Apicella</title>
+<meta name="description" content="Mariano Apicella — experimental particle physicist, ATLAS Collaboration at CERN.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbfbf9; --surface: #ffffff; --text: #1d232a; --muted: #5b6570;
+    --accent: #1f4e79; --accent-soft: #e6eef6; --border: #e3e6ea;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #12161b; --surface: #1a2027; --text: #e6e9ed; --muted: #9aa4ae;
+            --accent: #7fb0e0; --accent-soft: #1f2c3a; --border: #2a323b; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 17px/1.6 "Source Sans 3", system-ui, sans-serif; }
+  /* Idioma: se muestra solo el bloque del idioma activo */
+  html[data-lang="en"] [lang="es"], html[data-lang="es"] [lang="en"] { display: none !important; }
+
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; }
+  nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 90%, transparent);
+        backdrop-filter: blur(6px); border-bottom: 1px solid var(--border); }
+  nav .wrap { display: flex; align-items: center; gap: 18px; height: 54px; }
+  nav .brand { font-weight: 700; color: var(--text); text-decoration: none; margin-right: auto; }
+  nav .links a { color: var(--muted); text-decoration: none; font-size: 15px; margin-left: 16px; }
+  nav .links a:hover { color: var(--accent); }
+  .lang-switch { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+  .lang-switch button { border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 14px;
+                        font-weight: 600; padding: 4px 12px; cursor: pointer; }
+  .lang-switch button[aria-pressed="true"] { background: var(--accent); color: var(--surface); }
+
+  header.hero { padding: 64px 0 40px; }
+  .hero h1 { font-size: clamp(34px, 6vw, 48px); line-height: 1.1; margin: 0 0 8px; }
+  .hero .role { color: var(--accent); font-size: 20px; margin: 0 0 18px; }
+  .hero p.lead { max-width: 680px; color: var(--text); margin: 0 0 24px; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 8px;
+         border: 1px solid var(--border); background: var(--surface); color: var(--text);
+         text-decoration: none; font-weight: 600; font-size: 15px; }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+  .btn.primary:hover { color: var(--surface); opacity: .9; }
+  .btn svg { width: 16px; height: 16px; fill: currentColor; }
+
+  section { padding: 28px 0; border-top: 1px solid var(--border); }
+  h2 { font-size: 14px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 0 0 18px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; margin-bottom: 14px; }
+  .card h3 { font-size: 18px; margin: 0 0 2px; }
+  .meta { color: var(--muted); font-size: 15px; margin: 0 0 8px; }
+  .card ul { margin: 6px 0 0; padding-left: 20px; }
+  .card li { margin: 3px 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .tag { background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 600; padding: 2px 10px; border-radius: 999px; }
+  .row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .row .when { color: var(--muted); font-size: 15px; white-space: nowrap; }
+  .list { list-style: none; padding: 0; margin: 0; }
+  .list li { padding: 10px 0; border-bottom: 1px dashed var(--border); }
+  .list li:last-child { border-bottom: 0; }
+  .skills { display: grid; grid-template-columns: 170px 1fr; gap: 8px 18px; }
+  .skills dt { font-weight: 700; }
+  .skills dd { margin: 0; color: var(--text); }
+  @media (max-width: 640px) {
+    nav .links { display: none; }
+    .skills { grid-template-columns: 1fr; gap: 2px; }
+    .skills dd { margin-bottom: 10px; }
+    header.hero { padding: 40px 0 28px; }
+  }
+  footer { color: var(--muted); font-size: 14px; padding: 28px 0 48px; border-top: 1px solid var(--border); }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#">Mariano Apicella</a>
+    <div class="links">
+      <a href="#research"><span lang="en">Research</span><span lang="es">Investigación</span></a>
+      <a href="#education"><span lang="en">Education</span><span lang="es">Formación</span></a>
+      <a href="#talks"><span lang="en">Talks</span><span lang="es">Charlas</span></a>
+      <a href="#skills"><span lang="en">Skills</span><span lang="es">Habilidades</span></a>
+    </div>
+    <div class="lang-switch" role="group" aria-label="Language / Idioma">
+      <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-set-lang="es" aria-pressed="false">ES</button>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header class="hero">
+    <h1>Mariano Apicella</h1>
+    <p class="role">
+      <span lang="en">Experimental particle physicist · ATLAS Collaboration, CERN</span>
+      <span lang="es">Físico experimental de partículas · Colaboración ATLAS, CERN</span>
+    </p>
+    <p class="lead" lang="en">
+      I am finishing my PhD at the University of Buenos Aires (expected March 2027). I am a core analyser
+      of the ATLAS Run&nbsp;3 search for heavy resonances decaying to <i>ZZ</i> in the four-lepton final state,
+      where I develop the parametrized neural network used to separate signal from background. I have also
+      worked on jet energy resolution and charm-tagger calibration. I am looking for postdoctoral positions
+      in experimental particle physics, and I am also open to data science and machine learning roles.
+    </p>
+    <p class="lead" lang="es">
+      Estoy finalizando el doctorado en la Universidad de Buenos Aires (defensa prevista para marzo de 2027).
+      Integro el equipo central de la búsqueda de ATLAS de resonancias pesadas que decaen a <i>ZZ</i> en el
+      estado final de cuatro leptones con datos de Run&nbsp;3, donde desarrollo la red neuronal parametrizada que
+      separa señal de fondo. También trabajé en la calibración de la resolución en energía de jets y de taggers
+      de quarks charm. Busco posiciones posdoctorales en física experimental de partículas y también me interesan
+      roles en ciencia de datos y machine learning.
+    </p>
+    <div class="buttons">
+      <a class="btn primary" href="cv_en.pdf" lang="en" download>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 2h14v2H5v-2z"/></svg>Download CV</a>
+      <a class="btn primary" href="cv_es.pdf" lang="es" download>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 2h14v2H5v-2z"/></svg>Descargar CV</a>
+      <a class="btn" href="mailto:marianoapicella97@gmail.com">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3V5zm9 7L5 7v10h14V7l-7 5z"/></svg>Email</a>
+      <a class="btn" href="https://www.linkedin.com/in/mariano-apicella-aa025326a" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 110 5 2.5 2.5 0 010-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.3-.02-3-1.83-3-1.83 0-2.12 1.43-2.12 2.9V21h-4V9z"/></svg>LinkedIn</a>
+      <a class="btn" href="https://github.com/marianoapicella" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://inspirehep.net/authors/2358868" target="_blank" rel="noopener">INSPIRE-HEP</a>
+      <a class="btn" href="https://orcid.org/0009-0002-2218-1343" target="_blank" rel="noopener">ORCID</a>
+    </div>
+  </header>
+
+  <section id="research">
+    <h2><span lang="en">Research</span><span lang="es">Investigación</span></h2>
+
+    <div class="card">
+      <div class="row">
+        <h3><span lang="en">Search for heavy resonances in <i>H/X → ZZ → 4ℓ</i></span><span lang="es">Búsqueda de resonancias pesadas en <i>H/X → ZZ → 4ℓ</i></span></h3>
+        <span class="when">2025 – <span lang="en">present</span><span lang="es">actualidad</span></span>
+      </div>
+      <ul lang="en">
+        <li>Core analysis team member of the ATLAS Run&nbsp;2 + Run&nbsp;3 search, currently under internal review.</li>
+        <li>Developed the parametrized neural network (PNN) framework for signal/background discrimination across resonance-mass hypotheses.</li>
+        <li>Developed the minitree production framework that feeds the PNN score into the statistical analysis.</li>
+      </ul>
+      <ul lang="es">
+        <li>Integrante del equipo central de la búsqueda de ATLAS con datos de Run&nbsp;2 + Run&nbsp;3, actualmente en revisión interna.</li>
+        <li>Desarrollo del framework de la red neuronal parametrizada (PNN) para discriminar señal y fondo en distintas hipótesis de masa.</li>
+        <li>Desarrollo del framework de producción de minitrees que incorpora el score de la PNN al análisis estadístico.</li>
+      </ul>
+      <div class="tags"><span class="tag">TensorFlow/Keras</span><span class="tag">scikit-learn</span><span class="tag">ROOT</span><span class="tag">Python</span></div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <h3><span lang="en">Exotic Higgs decay <i>H → aa → cc̄cc̄</i></span><span lang="es">Decaimiento exótico del Higgs <i>H → aa → cc̄cc̄</i></span></h3>
+        <span class="when">2025 – <span lang="en">present</span><span lang="es">actualidad</span></span>
+      </div>
+      <ul lang="en">
+        <li>Responsible for producing and managing the samples used by the whole analysis team.</li>
+        <li>Co-author of the analysis internal note (GNN-based sensitivity enhancement).</li>
+      </ul>
+      <ul lang="es">
+        <li>Responsable de la producción y administración de las muestras usadas por todo el equipo.</li>
+        <li>Coautor de la nota interna del análisis (mejora de sensibilidad con GNNs).</li>
+      </ul>
+      <div class="tags"><span class="tag">PanDA</span><span class="tag">Rucio</span><span class="tag">TopCPToolkit</span><span class="tag">FastFrames</span></div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <h3><span lang="en"><i>Z → cc̄</i> tagger calibration (Flavour Tagging)</span><span lang="es">Calibración del tagger <i>Z → cc̄</i> (Flavour Tagging)</span></h3>
+        <span class="when">2025 – <span lang="en">present</span><span lang="es">actualidad</span></span>
+      </div>
+      <p lang="en" style="margin:0">Spurious-signal studies and fit inputs for the Run&nbsp;3 calibration of the Xcc tagger.</p>
+      <p lang="es" style="margin:0">Estudios de señal espuria e insumos de los ajustes para la calibración con datos de Run&nbsp;3 del tagger Xcc.</p>
+      <div class="tags"><span class="tag">Likelihood fits</span><span class="tag">MINUIT/MINOS</span></div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <h3><span lang="en">Jet energy resolution — in-situ dijet balance</span><span lang="es">Resolución en energía de jets — balance de dijets in-situ</span></h3>
+        <span class="when">2022 – 2025</span>
+      </div>
+      <p lang="en" style="margin:0">ATLAS authorship qualification task: derived the Run&nbsp;3 jet energy resolution and its uncertainties at √s = 13.6&nbsp;TeV. The results are part of the Run&nbsp;3 jet recommendations used by every ATLAS analysis.</p>
+      <p lang="es" style="margin:0">Tarea de calificación para autoría en ATLAS: derivación de la resolución en energía de jets de Run&nbsp;3 y sus incertezas a √s = 13.6&nbsp;TeV. Los resultados forman parte de las recomendaciones de jets de Run&nbsp;3 que usan todos los análisis de ATLAS.</p>
+      <div class="tags"><span class="tag">C++</span><span class="tag">ATLAS Athena</span><span class="tag">Calibration</span></div>
+    </div>
+
+    <p class="meta" lang="en">Three research stays at CERN (2023, 2024, 2025), including data-taking shifts in the ATLAS Control Room.</p>
+    <p class="meta" lang="es">Tres estadías de investigación en CERN (2023, 2024, 2025), con turnos de toma de datos en el Control Room de ATLAS.</p>
+  </section>
+
+  <section id="education">
+    <h2><span lang="en">Education</span><span lang="es">Formación</span></h2>
+    <ul class="list">
+      <li>
+        <div class="row"><strong lang="en">PhD in Physics — Universidad de Buenos Aires</strong><strong lang="es">Doctorado en Ciencias Físicas — Universidad de Buenos Aires</strong>
+          <span class="when">2022 – <span lang="en">Mar 2027 (expected)</span><span lang="es">mar 2027 (previsto)</span></span></div>
+        <div class="meta" lang="en">Thesis: <i>Search for high-mass resonances in the H/X → ZZ → 4ℓ channel and in-situ determination of the jet energy resolution with the ATLAS detector at √s = 13.6 TeV</i>. Advisor: Dr. Gustavo Otero y Garzón.</div>
+        <div class="meta" lang="es">Tesis: <i>Búsqueda de resonancias de alta masa en el canal H/X → ZZ → 4ℓ y determinación in-situ de la resolución en energía de jets con el detector ATLAS a √s = 13.6 TeV</i>. Director: Dr. Gustavo Otero y Garzón.</div>
+      </li>
+      <li>
+        <div class="row"><strong lang="en">Licenciatura in Physics (MSc-equivalent) — Universidad de Buenos Aires</strong><strong lang="es">Licenciatura en Ciencias Físicas — Universidad de Buenos Aires</strong>
+          <span class="when">2016 – 2022</span></div>
+        <div class="meta" lang="en">GPA 9.14/10. Thesis: <i>Determination of the jet energy not contained in the ATLAS calorimeter</i>.</div>
+        <div class="meta" lang="es">Promedio 9.14/10. Tesis: <i>Determinación de la energía de jets no contenida en el calorímetro del experimento ATLAS</i>.</div>
+      </li>
+      <li>
+        <div class="row"><strong lang="en">Teaching Assistant — Department of Physics, FCEN-UBA</strong><strong lang="es">Docente auxiliar — Departamento de Física, FCEN-UBA</strong>
+          <span class="when"><span lang="en">Aug 2020 – present</span><span lang="es">ago 2020 – actualidad</span></span></div>
+        <div class="meta" lang="en">Undergraduate courses, including <i>Statistical Methods for Experimental Physics</i>.</div>
+        <div class="meta" lang="es">Materias de grado, entre ellas <i>Métodos Estadísticos para Física Experimental</i>.</div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="talks">
+    <h2><span lang="en">Talks, schools &amp; outreach</span><span lang="es">Charlas, escuelas y divulgación</span></h2>
+    <ul class="list">
+      <li><div class="row"><span>ATLAS Resonant Multi-Lepton (RML) Workshop</span><span class="when">2026</span></div></li>
+      <li><div class="row"><span>ATLAS Hadronic Calorimeter Workshop</span><span class="when"></span></div></li>
+      <li><div class="row"><span lang="en">Graduate Instrumentation and Detector School (GRIDS), TRIUMF, Vancouver — final project presentation</span><span lang="es">Graduate Instrumentation and Detector School (GRIDS), TRIUMF, Vancouver — presentación de proyecto final</span><span class="when">2024</span></div></li>
+      <li><div class="row"><span lang="en">Regular talks in ATLAS working groups: Jet/E<sub>T</sub><sup>miss</sup>, Flavour Tagging, High-Mass Higgs, Exotic Higgs, Multi-Boson Lab, Central Methods and Background Forum</span><span lang="es">Presentaciones periódicas en grupos de trabajo de ATLAS: Jet/E<sub>T</sub><sup>miss</sup>, Flavour Tagging, High-Mass Higgs, Exotic Higgs, Multi-Boson Lab, Central Methods and Background Forum</span><span class="when">2022 – <span lang="en">present</span><span lang="es">actualidad</span></span></div></li>
+      <li><div class="row"><span lang="en">Giambiagi Winter School, FCEN-UBA</span><span lang="es">Giambiagi Winter School, FCEN-UBA</span><span class="when">2019, 2021</span></div></li>
+      <li><div class="row"><span lang="en">Science outreach: Semana de la Física, Noche de los Museos</span><span lang="es">Divulgación: Semana de la Física, Noche de los Museos</span><span class="when">2018 – 2026</span></div></li>
+    </ul>
+  </section>
+
+  <section id="skills">
+    <h2><span lang="en">Skills</span><span lang="es">Habilidades</span></h2>
+    <dl class="skills">
+      <dt><span lang="en">Programming</span><span lang="es">Programación</span></dt><dd>Python (NumPy, pandas, SciPy, Matplotlib, seaborn, uproot, awkward-array, Jupyter), C++, Bash, MATLAB/Octave, Git, Linux</dd>
+      <dt>Machine learning</dt><dd><span lang="en">TensorFlow/Keras, scikit-learn; parametrized neural networks</span><span lang="es">TensorFlow/Keras, scikit-learn; redes neuronales parametrizadas</span></dd>
+      <dt><span lang="en">Statistics</span><span lang="es">Estadística</span></dt><dd><span lang="en">Maximum-likelihood fits, MINUIT/MINOS, systematic uncertainties, spurious-signal tests, TRExFitter (basic)</span><span lang="es">Ajustes de máxima verosimilitud, MINUIT/MINOS, incertezas sistemáticas, tests de señal espuria, TRExFitter (básico)</span></dd>
+      <dt><span lang="en">HEP software</span><span lang="es">Software HEP</span></dt><dd>ROOT, ATLAS Athena/AnalysisBase, TopCPToolkit, FastFrames, JetCalibTools/JetUncertainties</dd>
+      <dt><span lang="en">Computing</span><span lang="es">Computación</span></dt><dd><span lang="en">Distributed computing on the Worldwide LHC Computing Grid (PanDA, Rucio)</span><span lang="es">Computación distribuida en la Worldwide LHC Computing Grid (PanDA, Rucio)</span></dd>
+      <dt><span lang="en">Languages</span><span lang="es">Idiomas</span></dt><dd><span lang="en">Spanish (native), English (fluent), French (intermediate)</span><span lang="es">Español (nativo), inglés (fluido), francés (intermedio)</span></dd>
+    </dl>
+  </section>
+
+  <footer>
+    <span lang="en">Buenos Aires, Argentina · Last updated December 2026</span>
+    <span lang="es">Buenos Aires, Argentina · Última actualización: diciembre 2026</span>
+  </footer>
+</div>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    function setLang(l) {
+      root.setAttribute('data-lang', l);
+      root.setAttribute('lang', l);
+      document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-set-lang') === l ? 'true' : 'false');
+      });
+      try { localStorage.setItem('lang', l); } catch (e) {}
+    }
+    var param = new URLSearchParams(location.search).get('lang');
+    var saved = null;
+    try { saved = localStorage.getItem('lang'); } catch (e) {}
+    var browser = (navigator.language || 'en').slice(0, 2) === 'es' ? 'es' : 'en';
+    var initial = (param === 'es' || param === 'en') ? param : (saved || browser);
+    // Al hacer setLang en <html> el atributo lang de la raíz cambia; las reglas CSS
+    // apuntan a descendientes, así que el contenido sigue filtrándose bien.
+    setLang(initial);
+    document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+      b.addEventListener('click', function () { setLang(b.getAttribute('data-set-lang')); });
+    });
+  })();
+</script>
+</body>
+</html>
